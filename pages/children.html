@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Children Waiting – ASHRAY NGO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 32px 0 40px;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 2px solid #e8d5c0;
+      background: #fff;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .children-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .child-card-full {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .child-card-full:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.13);
+    }
+
+    .child-card-full .child-img-wrap img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .child-card-full .child-info {
+      padding: 22px;
+    }
+
+    .child-card-full .child-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .child-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .child-tag {
+      background: var(--bg);
+      color: var(--primary);
+      border: 1px solid #f0d8be;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .child-card-full p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .info-note {
+      background: #fff8f1;
+      border-left: 4px solid var(--primary);
+      padding: 18px 24px;
+      border-radius: 10px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .info-note strong {
+      color: var(--dark);
+    }
+
+    @media (max-width: 900px) {
+      .children-full-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .children-full-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🏠</span>
+        <div>
+          <span class="logo-main">ASHRAY</span>
+          <span class="logo-sub">Child Adoption Platform</span>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="children.html" class="active">Children</a></li>
+        <li><a href="adoption.html">Adoption Process</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Children</div>
+    <h1>Children <span class="accent">Awaiting a Home</span></h1>
+    <p>Every child listed here has been legally declared free for adoption. They are waiting for a loving family — just
+      like yours.</p>
+  </div>
+
+  <!-- CHILDREN LIST -->
+  <section class="section">
+    <div class="container">
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Children</button>
+        <button class="filter-btn" data-filter="infant">Infants (0–2)</button>
+        <button class="filter-btn" data-filter="toddler">Toddlers (3–5)</button>
+        <button class="filter-btn" data-filter="child">Children (6–10)</button>
+        <button class="filter-btn" data-filter="older">Older (11+)</button>
+      </div>
+
+      <div class="children-full-grid">
+
+        <div class="child-card-full" data-age="toddler">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?w=500&q=80" alt="Ananya" />
+            <span class="age-badge">Age: 4</span>
+          </div>
+          <div class="child-info">
+            <h3>Ananya</h3>
+            <div class="child-tags"><span class="child-tag">Girl</span><span class="child-tag">Age 4</span><span
+                class="child-tag">Healthy</span></div>
+            <p>A cheerful girl who loves drawing and singing. She dreams of having a family to share her colorful world
+              with. Ananya is sociable, bright, and full of curiosity.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="child">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&q=80" alt="Ravi" />
+            <span class="age-badge">Age: 7</span>
+          </div>
+          <div class="child-info">
+            <h3>Ravi</h3>
+            <div class="child-tags"><span class="child-tag">Boy</span><span class="child-tag">Age 7</span><span
+                class="child-tag">Active</span></div>
+            <p>A curious, energetic boy who loves football and science experiments. Ravi is smart, determined, and ready
+              to call a place home and make friends forever.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="toddler">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1514222709107-a180c68d72b4?w=500&q=80" alt="Priya" />
+            <span class="age-badge">Age: 3</span>
+          </div>
+          <div class="child-info">
+            <h3>Priya</h3>
+            <div class="child-tags"><span class="child-tag">Girl</span><span class="child-tag">Age 3</span><span
+                class="child-tag">Healthy</span></div>
+            <p>Sweet little Priya loves stories and cuddling. She lights up every room with her infectious laughter and
+              is ready to be welcomed into a forever family.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="infant">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80" alt="Kabir" />
+            <span class="age-badge">Age: 1</span>
+          </div>
+          <div class="child-info">
+            <h3>Kabir</h3>
+            <div class="child-tags"><span class="child-tag">Boy</span><span class="child-tag">Age 1</span><span
+                class="child-tag">Infant</span></div>
+            <p>Little Kabir is a healthy, happy infant with bright eyes and a contagious smile. He is thriving in foster
+              care and eagerly waiting for his forever family.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="child">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500&q=80" alt="Sneha" />
+            <span class="age-badge">Age: 9</span>
+          </div>
+          <div class="child-info">
+            <h3>Sneha</h3>
+            <div class="child-tags"><span class="child-tag">Girl</span><span class="child-tag">Age 9</span><span
+                class="child-tag">Creative</span></div>
+            <p>Sneha is an imaginative girl who loves painting and reading. She is doing well in school and hopes to
+              find a family who will encourage her artistic talents.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="older">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=500&q=80" alt="Arjun" />
+            <span class="age-badge">Age: 12</span>
+          </div>
+          <div class="child-info">
+            <h3>Arjun</h3>
+            <div class="child-tags"><span class="child-tag">Boy</span><span class="child-tag">Age 12</span><span
+                class="child-tag">Responsible</span></div>
+            <p>Arjun is a responsible, caring boy who loves cricket and mathematics. He's a natural leader among his
+              peers and is looking for a stable, loving home to grow in.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="toddler">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500&q=80" alt="Meera" />
+            <span class="age-badge">Age: 5</span>
+          </div>
+          <div class="child-info">
+            <h3>Meera</h3>
+            <div class="child-tags"><span class="child-tag">Girl</span><span class="child-tag">Age 5</span><span
+                class="child-tag">Playful</span></div>
+            <p>Meera is a playful, talkative girl who loves dancing and making friends. She adapts quickly to new
+              environments and will bring endless joy to her new family.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="infant">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518673498232-3b2d5dc1d5e5?w=500&q=80" alt="Aisha" />
+            <span class="age-badge">Age: 2</span>
+          </div>
+          <div class="child-info">
+            <h3>Aisha</h3>
+            <div class="child-tags"><span class="child-tag">Girl</span><span class="child-tag">Age 2</span><span
+                class="child-tag">Infant</span></div>
+            <p>Aisha is a gentle, curious toddler who loves music and simple toys. She is in good health and thriving,
+              waiting for a warm home where she can grow and flourish.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+        <div class="child-card-full" data-age="older">
+          <div class="child-img-wrap">
+            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=500&q=80" alt="Rohan" />
+            <span class="age-badge">Age: 14</span>
+          </div>
+          <div class="child-info">
+            <h3>Rohan</h3>
+            <div class="child-tags"><span class="child-tag">Boy</span><span class="child-tag">Age 14</span><span
+                class="child-tag">Studious</span></div>
+            <p>Rohan is a studious teenager with a passion for computers and technology. He is mature, responsible, and
+              deserves a family that will support his dreams and ambitions.</p>
+            <a href="adoption.html" class="btn-sm">Start Adoption</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="info-note">
+        <strong>📋 Privacy Notice:</strong> The names of children are changed to protect their identity as per CARA
+        guidelines. Actual profiles and photographs are shared only with prospective adoptive parents who have completed
+        Home Study and are registered on the CARINGS portal. To learn more, <a href="adoption.html"
+          style="color:var(--primary);font-weight:600;">visit our Adoption Process page</a>.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">🏠</span>
+          <div><span class="logo-main" style="color:#fff;">ASHRAY</span><span class="logo-sub"
+              style="color:#f4c17a;">Child Adoption Platform</span></div>
+        </div>
+        <p>A government-registered NGO working for child welfare and legal adoptions since 2006.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="children.html">Children</a></li>
+          <li><a href="adoption.html">Adoption Process</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">CARA Guidelines</a></li>
+          <li><a href="#">Required Documents</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 42, Shanti Nagar, Pimpri-Chinchwad, Pune – 411018</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ info@ashrayngo.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ASHRAY NGO. All Rights Reserved. | Designed for Child Welfare</p>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.child-card-full');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-age') === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

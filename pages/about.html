@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – ASHRAY NGO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .mission-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f0e6d8;
+      transition: transform 0.3s;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .mission-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .mission-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .mission-card p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      display: block;
+      border: 4px solid var(--accent);
+    }
+
+    .team-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .team-card span {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .team-card p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .milestones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .milestone {
+      text-align: center;
+      min-width: 140px;
+    }
+
+    .milestone strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .milestone span {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .partner-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .partner-pill {
+      background: #fff;
+      border: 1.5px solid #f0e6d8;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width:900px) {
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mission-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width:580px) {
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🏠</span>
+        <div><span class="logo-main">ASHRAY</span><span class="logo-sub">Child Adoption Platform</span></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="children.html">Children</a></li>
+        <li><a href="adoption.html">Adoption Process</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Home</a> › About Us</div>
+    <h1>About <span class="accent">ASHRAY</span></h1>
+    <p>For 18 years, we've been the bridge between children who need love and families who have love to give.</p>
+  </div>
+
+  <!-- STORY -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-img">
+        <img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?w=600&q=80" alt="About ASHRAY"
+          class="rounded-img" />
+        <div class="badge-overlay"><span class="badge">🏅 Est. 2006</span></div>
+      </div>
+      <div class="col-text">
+        <p class="section-label">Our Story</p>
+        <h2>Born from a <span class="accent">Simple Belief</span></h2>
+        <p style="margin-bottom:16px; line-height:1.8; color:var(--text-light);">ASHRAY was founded in 2006 by Dr.
+          Sunita Rao and a group of child welfare advocates in Pune, Maharashtra. The word <em>"Ashray"</em> means
+          <strong>shelter</strong> in Sanskrit — and that's precisely what we provide: a safe, legal, and loving pathway
+          for children to find permanent families.</p>
+        <p style="margin-bottom:24px; line-height:1.8; color:var(--text-light);">Starting with a small office and a team
+          of five, we have grown into one of Maharashtra's most trusted Specialized Adoption Agencies (SAA), recognized
+          and regulated by the Central Adoption Resource Authority (CARA), Government of India.</p>
+        <ul class="feature-list">
+          <li>✅ CARA Registered Specialized Adoption Agency</li>
+          <li>✅ Recognized by Maharashtra State Government</li>
+          <li>✅ Member – IAPA (Indian Association of Adoption Agencies)</li>
+          <li>✅ ISO 9001:2015 Certified for Child Care Quality</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Connect With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION / VALUES -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <p class="section-label center">What We Stand For</p>
+      <h2 class="center">Our Mission, Vision & <span class="accent">Values</span></h2>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <span class="mission-icon">🎯</span>
+          <h3>Our Mission</h3>
+          <p>To ensure every orphaned, abandoned, or surrendered child in India finds a safe, loving, and permanent
+            family through transparent and ethical adoption processes.</p>
+        </div>
+        <div class="mission-card" style="background:var(--primary); color:#fff; border-color:var(--primary);">
+          <span class="mission-icon">🌟</span>
+          <h3 style="color:#fff;">Our Vision</h3>
+          <p style="color:rgba(255,255,255,0.88);">A world where no child grows up without the love and security of a
+            family — where every child is seen, valued, and given the chance to thrive.</p>
+        </div>
+        <div class="mission-card">
+          <span class="mission-icon">💛</span>
+          <h3>Our Values</h3>
+          <p>Child-first thinking, radical transparency, compassionate guidance, legal integrity, and lifelong support
+            for families who choose the path of adoption.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label center">18 Years of Impact</p>
+      <h2 class="center">Our <span class="accent">Journey in Numbers</span></h2>
+      <div class="milestones">
+        <div class="milestone"><strong>1,240+</strong><span>Families United</span></div>
+        <div class="milestone"><strong>18</strong><span>Years of Service</span></div>
+        <div class="milestone"><strong>320+</strong><span>Children in Care</span></div>
+        <div class="milestone"><strong>95%</strong><span>Family Satisfaction</span></div>
+        <div class="milestone"><strong>28</strong><span>Full-time Staff</span></div>
+        <div class="milestone"><strong>6</strong><span>State Reach</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <p class="section-label center">The People Behind ASHRAY</p>
+      <h2 class="center">Meet Our <span class="accent">Team</span></h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" alt="Dr. Sunita Rao"
+            class="team-img" />
+          <h4>Dr. Sunita Rao</h4>
+          <span>Founder & Director</span>
+          <p>Child psychologist with 25+ years in child welfare and policy advocacy.</p>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="Mr. Vikram Joshi"
+            class="team-img" />
+          <h4>Mr. Vikram Joshi</h4>
+          <span>Legal Head</span>
+          <p>Specialises in family law and CARA regulations with 18 years of adoption law experience.</p>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" alt="Ms. Anita Kulkarni"
+            class="team-img" />
+          <h4>Ms. Anita Kulkarni</h4>
+          <span>Head Social Worker</span>
+          <p>Leads home studies and family counseling with empathy and professional expertise.</p>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Mr. Rajan Mehta"
+            class="team-img" />
+          <h4>Mr. Rajan Mehta</h4>
+          <span>Operations Manager</span>
+          <p>Oversees day-to-day operations, CARINGS portal liaison, and document management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label center">Trusted By</p>
+      <h2 class="center">Our <span class="accent">Partners & Recognitions</span></h2>
+      <div class="partner-logos">
+        <div class="partner-pill">🏛️ CARA – Govt. of India</div>
+        <div class="partner-pill">🏅 Maharashtra Child Welfare</div>
+        <div class="partner-pill">🌐 UNICEF India</div>
+        <div class="partner-pill">⚖️ Designated Family Court, Pune</div>
+        <div class="partner-pill">🏥 Sassoon General Hospital</div>
+        <div class="partner-pill">📚 IAPA Member</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Want to Be Part of Our Mission?</h2>
+      <p>Whether you're adopting, volunteering, or donating — every action matters. Join us in giving children the
+        future they deserve.</p>
+      <div class="cta-btns">
+        <a href="adoption.html" class="btn-primary">Start Adoption</a>
+        <a href="donate.html" class="btn-outline-white">Donate Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">🏠</span>
+          <div><span class="logo-main" style="color:#fff;">ASHRAY</span><span class="logo-sub"
+              style="color:#f4c17a;">Child Adoption Platform</span></div>
+        </div>
+        <p>A government-registered NGO working for child welfare and legal adoptions since 2006.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="children.html">Children</a></li>
+          <li><a href="adoption.html">Adoption Process</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">CARA Guidelines</a></li>
+          <li><a href="#">Required Documents</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 42, Shanti Nagar, Pimpri-Chinchwad, Pune – 411018</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ info@ashrayngo.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ASHRAY NGO. All Rights Reserved. | Designed for Child Welfare</p>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+
+</html>

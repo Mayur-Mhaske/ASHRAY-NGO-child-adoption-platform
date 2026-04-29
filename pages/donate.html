@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate – ASHRAY NGO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ===== DONATE PAGE SPECIFIC ===== */
+
+    .donate-hero {
+      background: linear-gradient(135deg, #fff3e8 0%, #fde8cc 50%, #fff8f1 100%);
+      padding: 130px 24px 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .donate-hero::before {
+      content: '💛';
+      position: absolute;
+      font-size: 18rem;
+      opacity: 0.05;
+      top: -40px;
+      right: -40px;
+      line-height: 1;
+    }
+
+    .donate-hero .section-label {
+      margin-bottom: 14px;
+    }
+
+    .donate-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      color: #1a1a2e;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .donate-hero p {
+      color: #777;
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ===== IMPACT STRIP ===== */
+    .impact-strip {
+      background: #1a1a2e;
+      padding: 36px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .impact-item {
+      text-align: center;
+    }
+
+    .impact-item strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #f4c17a;
+    }
+
+    .impact-item span {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== DONATE MAIN LAYOUT ===== */
+    .donate-section {
+      padding: 80px 0;
+      background: #fff8f1;
+    }
+
+    .donate-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ===== DONATION FORM CARD ===== */
+    .donate-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .donate-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .donate-card .subtitle {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    /* Donation Type Tabs */
+    .donate-tabs {
+      display: flex;
+      background: #fff8f1;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+
+    .donate-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      color: #777;
+      user-select: none;
+    }
+
+    .donate-tab.active {
+      background: #e07b39;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(224, 123, 57, 0.3);
+    }
+
+    /* Amount Selector */
+    .amount-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .amount-btn {
+      padding: 12px 8px;
+      border: 2px solid #e8d5c0;
+      border-radius: 10px;
+      background: #fffaf5;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #3d3d3d;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .amount-btn:hover {
+      border-color: #e07b39;
+      color: #e07b39;
+    }
+
+    .amount-btn.selected {
+      background: #e07b39;
+      border-color: #e07b39;
+      color: #fff;
+    }
+
+    .amount-impact {
+      font-size: 0.78rem;
+      color: rgba(224, 123, 57, 0.8);
+      font-weight: 500;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .custom-amount {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .custom-amount .currency {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 700;
+      color: #e07b39;
+      font-size: 1rem;
+    }
+
+    .custom-amount input {
+      width: 100%;
+      padding: 12px 16px 12px 38px;
+      border: 1.5px solid #e8d5c0;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      background: #fffaf5;
+      color: #3d3d3d;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .custom-amount input:focus {
+      border-color: #e07b39;
+      box-shadow: 0 0 0 3px rgba(224, 123, 57, 0.12);
+    }
+
+    /* Cause Selector */
+    .cause-select-wrap {
+      margin-bottom: 24px;
+    }
+
+    .cause-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cause-btn {
+      padding: 12px 14px;
+      border: 2px solid #e8d5c0;
+      border-radius: 10px;
+      background: #fffaf5;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #3d3d3d;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cause-btn:hover {
+      border-color: #e07b39;
+    }
+
+    .cause-btn.selected {
+      border-color: #e07b39;
+      background: #fff3ea;
+      color: #e07b39;
+      font-weight: 600;
+    }
+
+    .cause-btn .cause-icon {
+      font-size: 1.1rem;
+    }
+
+    /* Donor Info */
+    .donor-info {
+      margin-bottom: 24px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .input-group input,
+    .input-group select {
+      padding: 11px 14px;
+      border: 1.5px solid #e8d5c0;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      background: #fffaf5;
+      color: #3d3d3d;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #e07b39;
+      box-shadow: 0 0 0 3px rgba(224, 123, 57, 0.12);
+    }
+
+    .input-full {
+      grid-column: 1 / -1;
+    }
+
+    /* Payment */
+    .payment-methods {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pay-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px 12px;
+      border: 2px solid #e8d5c0;
+      border-radius: 10px;
+      background: #fffaf5;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #3d3d3d;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pay-btn:hover,
+    .pay-btn.selected {
+      border-color: #e07b39;
+      background: #fff3ea;
+      color: #e07b39;
+    }
+
+    /* Summary Box */
+    .donation-summary {
+      background: linear-gradient(135deg, #fff3e8, #fde8cc);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .donation-summary .sum-label {
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    .donation-summary .sum-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #e07b39;
+      font-weight: 700;
+    }
+
+    .donate-submit {
+      width: 100%;
+      padding: 16px;
+      background: #e07b39;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .donate-submit:hover {
+      background: #c45e1e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(224, 123, 57, 0.35);
+    }
+
+    .secure-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .secure-note i {
+      color: #27ae60;
+    }
+
+    /* ===== RIGHT SIDEBAR ===== */
+    .donate-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Why Donate */
+    .why-donate {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .why-donate h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #1a1a2e;
+      margin-bottom: 20px;
+    }
+
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .why-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #fff3e8, #fde8cc);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .why-text strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+      margin-bottom: 3px;
+    }
+
+    .why-text span {
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    /* Impact Card */
+    .impact-card {
+      background: linear-gradient(135deg, #e07b39, #c45e1e);
+      border-radius: 20px;
+      padding: 32px;
+      color: #fff;
+    }
+
+    .impact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .impact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .impact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .impact-row .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-width: 70px;
+      color: #f4c17a;
+    }
+
+    .impact-row .desc {
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.45;
+    }
+
+    /* 80G Card */
+    .tax-card {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 28px 32px;
+      color: #fff;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .tax-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .tax-text h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f4c17a;
+    }
+
+    .tax-text p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    /* ===== HOW DONATION HELPS ===== */
+    .donation-helps {
+      padding: 80px 0;
+      background: #fff;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .help-card {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 16px;
+      background: #fff8f1;
+      border: 1px solid #f0e6d8;
+      transition: all 0.3s;
+    }
+
+    .help-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(224, 123, 57, 0.12);
+      border-color: #e07b39;
+    }
+
+    .help-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+    }
+
+    .help-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    .help-card p {
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ===== PARTNERS ===== */
+    .partners-strip {
+      background: #fff8f1;
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid #f0e6d8;
+      border-bottom: 1px solid #f0e6d8;
+    }
+
+    .partners-strip p {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .partner-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .partner-logo {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #bbb;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1.5px solid #e8d5c0;
+      padding: 8px 18px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .partner-logo:hover {
+      color: #e07b39;
+      border-color: #e07b39;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .donate-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .donate-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .help-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .donate-sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cause-options {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .help-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .impact-strip {
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .donate-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🏠</span>
+        <div>
+          <span class="logo-main">ASHRAY</span>
+          <span class="logo-sub">Child Adoption Platform</span>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="children.html">Children</a></li>
+        <li><a href="adoption.html">Adoption Process</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate active">Donate</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="donate-hero">
+    <p class="section-label">Make a Difference</p>
+    <h1>Your Generosity <span class="accent">Changes Lives</span></h1>
+    <p>Every rupee you donate directly supports the welfare, education, and future of children waiting for their forever
+      families.</p>
+  </section>
+
+  <!-- IMPACT STRIP -->
+  <div class="impact-strip">
+    <div class="impact-item"><strong>₹2.8 Cr+</strong><span>Donated in 2024</span></div>
+    <div class="impact-item"><strong>4,200+</strong><span>Children Supported</span></div>
+    <div class="impact-item"><strong>100%</strong><span>Funds Transparency</span></div>
+    <div class="impact-item"><strong>80G</strong><span>Tax Exemption</span></div>
+  </div>
+
+  <!-- DONATE SECTION -->
+  <section class="donate-section">
+    <div class="container">
+      <div class="donate-layout">
+
+        <!-- FORM -->
+        <div class="donate-card">
+          <h2>Make a <span class="accent">Donation</span></h2>
+          <p class="subtitle">Choose an amount and cause that speaks to your heart</p>
+
+          <!-- Frequency Tabs -->
+          <div class="donate-tabs">
+            <div class="donate-tab active" onclick="setTab(this, 'one-time')">One-Time</div>
+            <div class="donate-tab" onclick="setTab(this, 'monthly')">Monthly</div>
+            <div class="donate-tab" onclick="setTab(this, 'annual')">Annual</div>
+          </div>
+
+          <!-- Amount -->
+          <span class="amount-label">Select Amount</span>
+          <div class="amount-grid" id="amountGrid">
+            <button class="amount-btn" onclick="selectAmount(this, 500)">
+              ₹500
+              <span class="amount-impact">1 child's meals</span>
+            </button>
+            <button class="amount-btn selected" onclick="selectAmount(this, 1000)">
+              ₹1,000
+              <span class="amount-impact">School supplies</span>
+            </button>
+            <button class="amount-btn" onclick="selectAmount(this, 2500)">
+              ₹2,500
+              <span class="amount-impact">Monthly care</span>
+            </button>
+            <button class="amount-btn" onclick="selectAmount(this, 5000)">
+              ₹5,000
+              <span class="amount-impact">Medical support</span>
+            </button>
+            <button class="amount-btn" onclick="selectAmount(this, 10000)">
+              ₹10,000
+              <span class="amount-impact">Full sponsorship</span>
+            </button>
+            <button class="amount-btn" onclick="selectAmount(this, 0)">
+              Custom
+              <span class="amount-impact">Any amount helps</span>
+            </button>
+          </div>
+
+          <div class="custom-amount">
+            <span class="currency">₹</span>
+            <input type="number" id="customAmountInput" placeholder="Enter custom amount" min="1"
+              oninput="updateSummary()" />
+          </div>
+
+          <!-- Cause -->
+          <div class="cause-select-wrap">
+            <span class="amount-label">Donate Towards</span>
+            <div class="cause-options">
+              <button class="cause-btn selected" onclick="selectCause(this)">
+                <span class="cause-icon">🍚</span> Child Nutrition
+              </button>
+              <button class="cause-btn" onclick="selectCause(this)">
+                <span class="cause-icon">📚</span> Education
+              </button>
+              <button class="cause-btn" onclick="selectCause(this)">
+                <span class="cause-icon">🏥</span> Healthcare
+              </button>
+              <button class="cause-btn" onclick="selectCause(this)">
+                <span class="cause-icon">🏠</span> Shelter & Care
+              </button>
+              <button class="cause-btn" onclick="selectCause(this)">
+                <span class="cause-icon">🎨</span> Skill Development
+              </button>
+              <button class="cause-btn" onclick="selectCause(this)">
+                <span class="cause-icon">⚡</span> Where Needed Most
+              </button>
+            </div>
+          </div>
+
+          <!-- Donor Info -->
+          <div class="donor-info">
+            <span class="amount-label">Your Details</span>
+            <div class="input-row">
+              <div class="input-group">
+                <label>First Name *</label>
+                <input type="text" placeholder="Rahul" />
+              </div>
+              <div class="input-group">
+                <label>Last Name *</label>
+                <input type="text" placeholder="Sharma" />
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <label>Email *</label>
+                <input type="email" placeholder="rahul@email.com" />
+              </div>
+              <div class="input-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group input-full">
+                <label>PAN Card (for 80G receipt)</label>
+                <input type="text" placeholder="ABCDE1234F" style="text-transform:uppercase;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <span class="amount-label">Payment Method</span>
+          <div class="payment-methods">
+            <button class="pay-btn selected" onclick="selectPay(this)"><i class="fas fa-mobile-alt"></i> UPI</button>
+            <button class="pay-btn" onclick="selectPay(this)"><i class="fas fa-credit-card"></i> Card</button>
+            <button class="pay-btn" onclick="selectPay(this)"><i class="fas fa-university"></i> Net Banking</button>
+            <button class="pay-btn" onclick="selectPay(this)"><i class="fas fa-wallet"></i> Wallet</button>
+          </div>
+
+          <!-- Summary -->
+          <div class="donation-summary">
+            <div>
+              <div class="sum-label">Total Donation</div>
+              <div class="sum-amount" id="summaryAmount">₹1,000</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="sum-label">Tax Benefit (~30%)</div>
+              <div style="font-weight:700; color:#27ae60; font-size:1.1rem;" id="taxBenefit">₹300 saved</div>
+            </div>
+          </div>
+
+          <button class="donate-submit" id="donateBtn" onclick="handleDonate()">
+            🙏 Donate Now
+          </button>
+          <p class="secure-note"><i class="fas fa-lock"></i> 100% secure & encrypted payment. Receipts emailed
+            instantly.</p>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="donate-sidebar">
+
+          <div class="why-donate">
+            <h3>Why Donate to <span class="accent">ASHRAY?</span></h3>
+            <div class="why-list">
+              <div class="why-item">
+                <div class="why-icon">✅</div>
+                <div class="why-text">
+                  <strong>100% Transparent</strong>
+                  <span>Annual reports and expense breakdowns published openly on our website.</span>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon">🏛️</div>
+                <div class="why-text">
+                  <strong>Government Registered</strong>
+                  <span>CARA-registered & FCRA-approved NGO operating since 2006.</span>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon">📋</div>
+                <div class="why-text">
+                  <strong>80G Tax Exemption</strong>
+                  <span>Your donations qualify for income tax deductions under Section 80G.</span>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-icon">🤝</div>
+                <div class="why-text">
+                  <strong>Direct Impact</strong>
+                  <span>Over 92% of all funds directly reach the children in our care.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-card">
+            <h3>Your Donation Impact</h3>
+            <div class="impact-rows">
+              <div class="impact-row">
+                <span class="amount">₹500</span>
+                <span class="desc">Provides nutritious meals for one child for an entire month</span>
+              </div>
+              <div class="impact-row">
+                <span class="amount">₹1,000</span>
+                <span class="desc">Covers school stationery & books for one child for a year</span>
+              </div>
+              <div class="impact-row">
+                <span class="amount">₹2,500</span>
+                <span class="desc">Funds complete monthly care including shelter, food & hygiene</span>
+              </div>
+              <div class="impact-row">
+                <span class="amount">₹5,000</span>
+                <span class="desc">Covers medical check-up and vaccinations for five children</span>
+              </div>
+              <div class="impact-row">
+                <span class="amount">₹10,000</span>
+                <span class="desc">Sponsors a child for one full year – nutrition, education & health</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tax-card">
+            <div class="tax-icon">📑</div>
+            <div class="tax-text">
+              <h4>80G Tax Benefit</h4>
+              <p>All donations to ASHRAY are eligible for 50% tax deduction under Section 80G of the Income Tax Act. You
+                will receive your receipt by email within 24 hours of donating.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW DONATION HELPS -->
+  <section class="donation-helps">
+    <div class="container">
+      <p class="section-label center">Where Your Money Goes</p>
+      <h2 class="center">How We Use <span class="accent">Every Rupee</span></h2>
+      <p class="section-desc center">We are committed to maximum impact. Here's a transparent breakdown of how your
+        donations are utilized.</p>
+      <div class="help-grid">
+        <div class="help-card">
+          <div class="help-emoji">🍽️</div>
+          <h4>Nutrition & Meals</h4>
+          <p>Providing three balanced meals a day to every child in our care.</p>
+        </div>
+        <div class="help-card">
+          <div class="help-emoji">📚</div>
+          <h4>Education</h4>
+          <p>Enrolling children in schools and funding books, uniforms, and tuition.</p>
+        </div>
+        <div class="help-card">
+          <div class="help-emoji">🏥</div>
+          <h4>Healthcare</h4>
+          <p>Regular medical check-ups, vaccinations, and emergency healthcare coverage.</p>
+        </div>
+        <div class="help-card">
+          <div class="help-emoji">💆</div>
+          <h4>Counseling</h4>
+          <p>Professional counseling and emotional support for children and new families.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <div class="partners-strip">
+    <p>Trusted & Recognized By</p>
+    <div class="partner-logos">
+      <span class="partner-logo">CARA</span>
+      <span class="partner-logo">FCRA</span>
+      <span class="partner-logo">NGO Darpan</span>
+      <span class="partner-logo">GiveIndia</span>
+      <span class="partner-logo">Credibility Alliance</span>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Every Child Deserves Love & Care</h2>
+      <p>Your donation today becomes a child's meal, education, and hope tomorrow.</p>
+      <div class="cta-btns">
+        <a href="children.html" class="btn-primary">Meet the Children</a>
+        <a href="adoption.html" class="btn-outline-white">Start Adoption</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">🏠</span>
+          <div>
+            <span class="logo-main" style="color:#fff;">ASHRAY</span>
+            <span class="logo-sub" style="color:#f4c17a;">Child Adoption Platform</span>
+          </div>
+        </div>
+        <p>A government-registered NGO working for child welfare and legal adoptions since 2006.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="children.html">Children</a></li>
+          <li><a href="adoption.html">Adoption Process</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">CARA Guidelines</a></li>
+          <li><a href="#">Required Documents</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Legal Support</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fa fa-map-marker-alt"></i> 42, Shanti Nagar, Pimpri-Chinchwad, Pune – 411018</p>
+        <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa fa-envelope"></i> info@ashrayngo.org</p>
+        <p><i class="fa fa-clock"></i> Mon–Sat: 9:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ASHRAY NGO. All Rights Reserved. | Designed for Child Welfare</p>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    let selectedAmount = 1000;
+
+    function setTab(el, type) {
+      document.querySelectorAll('.donate-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectAmount(btn, amount) {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      if (amount === 0) {
+        document.getElementById('customAmountInput').focus();
+        selectedAmount = 0;
+      } else {
+        selectedAmount = amount;
+        document.getElementById('customAmountInput').value = '';
+      }
+      updateSummary();
+    }
+
+    function selectCause(btn) {
+      document.querySelectorAll('.cause-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function selectPay(btn) {
+      document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function updateSummary() {
+      const custom = document.getElementById('customAmountInput').value;
+      const amt = custom ? parseInt(custom) : selectedAmount;
+      if (amt && amt > 0) {
+        document.getElementById('summaryAmount').textContent = '₹' + amt.toLocaleString('en-IN');
+        document.getElementById('taxBenefit').textContent = '₹' + Math.floor(amt * 0.3).toLocaleString('en-IN') + ' saved';
+      }
+    }
+
+    function handleDonate() {
+      const btn = document.getElementById('donateBtn');
+      btn.textContent = '✅ Thank You! Processing...';
+      btn.style.background = '#27ae60';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = '🙏 Donate Now';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }
+  </script>
+
+</body>
+
+</html>

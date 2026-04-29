@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – ASHRAY NGO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ===== CONTACT HERO ===== */
+    .contact-hero {
+      background: linear-gradient(135deg, #fff3e8 0%, #fde8cc 50%, #fff8f1 100%);
+      padding: 130px 24px 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-hero::before {
+      content: '📬';
+      position: absolute;
+      font-size: 18rem;
+      opacity: 0.05;
+      bottom: -60px;
+      left: -40px;
+      line-height: 1;
+    }
+
+    .contact-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      color: #1a1a2e;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .contact-hero p {
+      color: #777;
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ===== QUICK CONTACT STRIP ===== */
+    .quick-contact {
+      background: #1a1a2e;
+      padding: 0;
+    }
+
+    .quick-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .quick-item {
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .quick-item:last-child {
+      border-right: none;
+    }
+
+    .quick-item:hover {
+      background: rgba(224, 123, 57, 0.12);
+    }
+
+    .quick-item-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #e07b39, #c45e1e);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .quick-item-text strong {
+      display: block;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .quick-item-text span {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ===== MAIN CONTACT LAYOUT ===== */
+    .contact-section {
+      padding: 80px 0;
+      background: #fff8f1;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .contact-form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 44px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .contact-form-card .subtitle {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    /* Subject Chips */
+    .subject-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .chip {
+      padding: 7px 16px;
+      border: 1.5px solid #e8d5c0;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #777;
+      background: #fffaf5;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: #e07b39;
+      color: #e07b39;
+    }
+
+    .chip.active {
+      background: #e07b39;
+      border-color: #e07b39;
+      color: #fff;
+    }
+
+    /* Form Fields */
+    .cf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .cf-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cf-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .cf-group label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .cf-group input,
+    .cf-group select,
+    .cf-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid #e8d5c0;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: #3d3d3d;
+      background: #fffaf5;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cf-group input:focus,
+    .cf-group select:focus,
+    .cf-group textarea:focus {
+      border-color: #e07b39;
+      box-shadow: 0 0 0 3px rgba(224, 123, 57, 0.12);
+    }
+
+    .cf-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    /* File Upload */
+    .file-upload-area {
+      border: 2px dashed #e8d5c0;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fffaf5;
+    }
+
+    .file-upload-area:hover {
+      border-color: #e07b39;
+      background: #fff3ea;
+    }
+
+    .file-upload-area .upload-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .file-upload-area p {
+      font-size: 0.83rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .file-upload-area span {
+      color: #e07b39;
+      font-weight: 600;
+    }
+
+    /* Submit */
+    .contact-submit {
+      width: 100%;
+      padding: 16px;
+      background: #e07b39;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .contact-submit:hover {
+      background: #c45e1e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(224, 123, 57, 0.35);
+    }
+
+    .response-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .response-note i {
+      color: #e07b39;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .contact-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Info Card */
+    .info-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #1a1a2e;
+      margin-bottom: 22px;
+    }
+
+    .info-items {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .info-item-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #fff3e8, #fde8cc);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #e07b39;
+      flex-shrink: 0;
+    }
+
+    .info-item-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 3px;
+    }
+
+    .info-item-text span {
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.55;
+    }
+
+    .info-item-text a {
+      color: #e07b39;
+      text-decoration: none;
+    }
+
+    .info-item-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hours Card */
+    .hours-card {
+      background: linear-gradient(135deg, #e07b39, #c45e1e);
+      border-radius: 20px;
+      padding: 28px 32px;
+      color: #fff;
+    }
+
+    .hours-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-row .day {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .hours-row .time {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .hours-row .closed {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #7fff6e;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    /* Social Card */
+    .social-card {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 28px 32px;
+    }
+
+    .social-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-btn.fb {
+      background: rgba(24, 119, 242, 0.15);
+      color: #6aa3f5;
+    }
+
+    .social-btn.ig {
+      background: rgba(225, 48, 108, 0.15);
+      color: #f06292;
+    }
+
+    .social-btn.tw {
+      background: rgba(29, 161, 242, 0.15);
+      color: #64b5f6;
+    }
+
+    .social-btn.yt {
+      background: rgba(255, 0, 0, 0.15);
+      color: #ef5350;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.2);
+    }
+
+    /* ===== MAP SECTION ===== */
+    .map-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+
+    .map-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 420px;
+      background: linear-gradient(135deg, #fff3e8, #fde8cc);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .map-placeholder .map-icon {
+      font-size: 3rem;
+    }
+
+    .map-placeholder h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #1a1a2e;
+    }
+
+    .map-placeholder p {
+      font-size: 0.9rem;
+      color: #777;
+      text-align: center;
+      max-width: 360px;
+    }
+
+    .map-placeholder a {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 24px;
+      background: #e07b39;
+      color: #fff;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .map-placeholder a:hover {
+      background: #c45e1e;
+    }
+
+    /* ===== FAQ SECTION ===== */
+    .faq-section {
+      padding: 80px 0;
+      background: #fff8f1;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0e6d8;
+      transition: box-shadow 0.2s;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-question span {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+      flex: 1;
+      padding-right: 12px;
+    }
+
+    .faq-toggle {
+      width: 28px;
+      height: 28px;
+      background: #fff8f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #e07b39;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .faq-item.open .faq-toggle {
+      background: #e07b39;
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 22px 18px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .quick-contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .cf-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-card {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quick-contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🏠</span>
+        <div>
+          <span class="logo-main">ASHRAY</span>
+          <span class="logo-sub">Child Adoption Platform</span>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="children.html">Children</a></li>
+        <li><a href="adoption.html">Adoption Process</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <p class="section-label">Get in Touch</p>
+    <h1>We're Here to <span class="accent">Help You</span></h1>
+    <p>Have questions about adoption, donations, or our work? Our compassionate team is ready to guide you every step of
+      the way.</p>
+  </section>
+
+  <!-- QUICK CONTACT STRIP -->
+  <div class="quick-contact">
+    <div class="quick-contact-grid container" style="max-width:100%; padding:0;">
+      <a class="quick-item" href="tel:+919876543210">
+        <div class="quick-item-icon"><i class="fas fa-phone"></i></div>
+        <div class="quick-item-text">
+          <strong>Call Us</strong>
+          <span>+91 98765 43210</span>
+        </div>
+      </a>
+      <a class="quick-item" href="mailto:info@ashrayngo.org">
+        <div class="quick-item-icon"><i class="fas fa-envelope"></i></div>
+        <div class="quick-item-text">
+          <strong>Email Us</strong>
+          <span>info@ashrayngo.org</span>
+        </div>
+      </a>
+      <a class="quick-item" href="https://wa.me/919876543210" target="_blank">
+        <div class="quick-item-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="quick-item-text">
+          <strong>WhatsApp</strong>
+          <span>Quick Chat Support</span>
+        </div>
+      </a>
+      <a class="quick-item" href="#map">
+        <div class="quick-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="quick-item-text">
+          <strong>Visit Us</strong>
+          <span>Pimpri-Chinchwad, Pune</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- FORM -->
+        <div class="contact-form-card">
+          <h2>Send Us a <span class="accent">Message</span></h2>
+          <p class="subtitle">Fill in the form and our team will respond within 24 hours</p>
+
+          <!-- Subject Chips -->
+          <div class="subject-chips" id="subjectChips">
+            <span class="chip active" onclick="selectChip(this)">Adoption Inquiry</span>
+            <span class="chip" onclick="selectChip(this)">Document Help</span>
+            <span class="chip" onclick="selectChip(this)">Donation Query</span>
+            <span class="chip" onclick="selectChip(this)">Volunteer</span>
+            <span class="chip" onclick="selectChip(this)">Media / Press</span>
+            <span class="chip" onclick="selectChip(this)">Other</span>
+          </div>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="cf-row">
+              <div class="cf-group">
+                <label>First Name *</label>
+                <input type="text" placeholder="Rahul" required />
+              </div>
+              <div class="cf-group">
+                <label>Last Name *</label>
+                <input type="text" placeholder="Sharma" required />
+              </div>
+            </div>
+
+            <div class="cf-row">
+              <div class="cf-group">
+                <label>Email Address *</label>
+                <input type="email" placeholder="rahul@email.com" required />
+              </div>
+              <div class="cf-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+
+            <div class="cf-row">
+              <div class="cf-group">
+                <label>City</label>
+                <input type="text" placeholder="Pune" />
+              </div>
+              <div class="cf-group">
+                <label>State</label>
+                <select>
+                  <option value="">Select State</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi</option>
+                  <option>Karnataka</option>
+                  <option>Tamil Nadu</option>
+                  <option>Gujarat</option>
+                  <option>Rajasthan</option>
+                  <option>West Bengal</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cf-row" style="margin-bottom:16px;">
+              <div class="cf-group full">
+                <label>Your Message *</label>
+                <textarea
+                  placeholder="Tell us how we can help you. Please include any relevant details about your adoption journey, questions about documents, or anything else you'd like to discuss..."
+                  required></textarea>
+              </div>
+            </div>
+
+            <div class="cf-row" style="margin-bottom: 24px;">
+              <div class="cf-group full">
+                <label>Attach Documents (optional)</label>
+                <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                  <div class="upload-icon">📎</div>
+                  <p><span>Click to upload</span> or drag & drop<br />PDF, JPG, PNG up to 5MB</p>
+                  <input type="file" id="fileInput" style="display:none;" accept=".pdf,.jpg,.jpeg,.png" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="contact-submit" id="submitBtn">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+
+          <p class="response-note"><i class="fas fa-clock"></i> We typically respond within 24 business hours</p>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="contact-sidebar">
+
+          <div class="info-card">
+            <h3>Contact <span class="accent">Information</span></h3>
+            <div class="info-items">
+              <div class="info-item">
+                <div class="info-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-item-text">
+                  <strong>Our Address</strong>
+                  <span>42, Shanti Nagar, Pimpri-Chinchwad,<br />Pune – 411018, Maharashtra</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-icon"><i class="fas fa-phone"></i></div>
+                <div class="info-item-text">
+                  <strong>Phone Numbers</strong>
+                  <span><a href="tel:+919876543210">+91 98765 43210</a> (Main)<br /><a href="tel:+912027654321">+91 20
+                      2765 4321</a> (Office)</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-item-text">
+                  <strong>Email Addresses</strong>
+                  <span><a href="mailto:info@ashrayngo.org">info@ashrayngo.org</a> (General)<br /><a
+                      href="mailto:adopt@ashrayngo.org">adopt@ashrayngo.org</a> (Adoption)</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="info-item-text">
+                  <strong>WhatsApp Support</strong>
+                  <span><a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a><br />Quick replies on
+                    business days</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <h3>🕐 Office Hours</h3>
+            <div class="hours-row">
+              <span class="day">Monday – Friday</span>
+              <span class="time">9:00 AM – 6:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Saturday</span>
+              <span class="time">9:00 AM – 2:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Sunday</span>
+              <span class="closed">Closed</span>
+            </div>
+            <div class="hours-row">
+              <span class="day">Public Holidays</span>
+              <span class="closed">Closed</span>
+            </div>
+            <div class="status-badge">
+              <span class="status-dot"></span> Currently Open
+            </div>
+          </div>
+
+          <div class="social-card">
+            <h3>Follow <span style="color:#f4c17a;">ASHRAY</span></h3>
+            <div class="social-grid">
+              <a class="social-btn fb" href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              <a class="social-btn ig" href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              <a class="social-btn tw" href="#"><i class="fab fa-twitter"></i> Twitter</a>
+              <a class="social-btn yt" href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section" id="map">
+    <div class="container">
+      <p class="section-label center">Find Us</p>
+      <h2 class="center">Visit Our <span class="accent">Office</span></h2>
+      <p class="section-desc center">We welcome walk-in visits during office hours. Our team will be happy to meet you
+        and discuss your adoption journey in person.</p>
+      <div class="map-wrap">
+        <div class="map-placeholder">
+          <div class="map-icon">📍</div>
+          <h4>42, Shanti Nagar, Pimpri-Chinchwad</h4>
+          <p>Pune – 411018, Maharashtra, India<br />Near Pimpri Railway Station</p>
+          <a href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune" target="_blank">
+            <i class="fas fa-directions"></i> Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <p class="section-label center">Common Questions</p>
+      <h2 class="center">Frequently Asked <span class="accent">Questions</span></h2>
+      <p class="section-desc center">Find quick answers to common questions. Can't find what you need? Send us a message
+        above.</p>
+      <div class="faq-grid" id="faqGrid">
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>How long does the adoption process take?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">The adoption process typically takes 1–3 years depending on your eligibility,
+            preferences, and the CARA queue. Domestic adoption through CARA usually takes 1–2 years after the Home Study
+            is approved.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Who is eligible to adopt a child in India?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">Married couples (married for at least 2 years), single women, and single men (can only
+            adopt girls) are eligible. Prospective adoptive parents must be physically, mentally, and financially
+            stable.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What documents are required to start?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">You'll need identity proof, address proof, income certificate, marriage certificate
+            (if applicable), medical fitness certificate, and a recent photograph. Our team will guide you through the
+            complete document checklist.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Is ASHRAY a government-approved agency?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">Yes, ASHRAY is registered with CARA (Central Adoption Resource Authority) and operates
+            under the guidelines of the Juvenile Justice Act. We are also FCRA approved for receiving foreign
+            contributions.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Can NRIs or foreign nationals adopt through ASHRAY?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">NRIs (Non-Resident Indians) and PIOs (People of Indian Origin) can adopt from India.
+            Overseas Citizen of India (OCI) card holders are also eligible. The process is governed by CARA's
+            inter-country adoption guidelines.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What support is provided after adoption?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">ASHRAY provides 2 years of post-adoption follow-up, counseling support groups, annual
+            family events, and access to our helpline. We believe our relationship with families continues long after
+            the court order.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to Begin Your Journey?</h2>
+      <p>Start the adoption process today or support a child in need with a donation.</p>
+      <div class="cta-btns">
+        <a href="adoption.html" class="btn-primary">Start Adoption Process</a>
+        <a href="donate.html" class="btn-outline-white">Donate Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">🏠</span>
+          <div>
+            <span class="logo-main" style="color:#fff;">ASHRAY</span>
+            <span class="logo-sub" style="color:#f4c17a;">Child Adoption Platform</span>
+          </div>
+        </div>
+        <p>A government-registered NGO working for child welfare and legal adoptions since 2006.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="children.html">Children</a></li>
+          <li><a href="adoption.html">Adoption Process</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">CARA Guidelines</a></li>
+          <li><a href="#">Required Documents</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Legal Support</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fa fa-map-marker-alt"></i> 42, Shanti Nagar, Pimpri-Chinchwad, Pune – 411018</p>
+        <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa fa-envelope"></i> info@ashrayngo.org</p>
+        <p><i class="fa fa-clock"></i> Mon–Sat: 9:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ASHRAY NGO. All Rights Reserved. | Designed for Child Welfare</p>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    function selectChip(el) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function toggleFaq(item) {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = '✅ Message Sent!';
+      btn.style.background = '#27ae60';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+        document.querySelectorAll('.chip').forEach((c, i) => {
+          c.classList.toggle('active', i === 0);
+        });
+      }, 3000);
+    }
+  </script>
+
+</body>
+
+</html>

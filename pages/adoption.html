@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adoption Process – ASHRAY NGO</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .process-timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--primary));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) {
+      flex-direction: row;
+    }
+
+    .timeline-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .timeline-content {
+      flex: 1;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f0e6d8;
+      transition: transform 0.3s;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-4px);
+    }
+
+    .timeline-num {
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 16px rgba(224, 123, 57, 0.35);
+    }
+
+    .timeline-spacer {
+      flex: 1;
+    }
+
+    .timeline-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: var(--text-light);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .timeline-content .step-icon-lg {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .timeline-tag {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      border: 1px solid #f0d8be;
+    }
+
+    .docs-section {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .doc-group h4 {
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-group ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-group li {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-group li::before {
+      content: '✔';
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .faq-item {
+      border: 1px solid #f0e6d8;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      padding: 18px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .faq-q:hover {
+      background: var(--bg);
+    }
+
+    .faq-q .faq-icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+    }
+
+    .faq-q.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 24px 18px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.75;
+      background: #fff;
+    }
+
+    .faq-a.open {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .process-timeline::before {
+        left: 28px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        flex-direction: row;
+      }
+
+      .timeline-spacer {
+        display: none;
+      }
+
+      .docs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🏠</span>
+        <div><span class="logo-main">ASHRAY</span><span class="logo-sub">Child Adoption Platform</span></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="children.html">Children</a></li>
+        <li><a href="adoption.html" class="active">Adoption Process</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate">Donate</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Adoption Process</div>
+    <h1>The <span class="accent">Adoption Journey</span></h1>
+    <p>A step-by-step guide to India's legal adoption process under CARA guidelines — transparent, compassionate, and
+      child-centred.</p>
+  </div>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label center">Step by Step</p>
+      <h2 class="center">Your <span class="accent">Adoption Roadmap</span></h2>
+      <p class="section-desc center">India's adoption process follows the guidelines of the Central Adoption Resource
+        Authority (CARA). Here's exactly what to expect.</p>
+
+      <div class="process-timeline" style="margin-top:60px;">
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <span class="step-icon-lg">📝</span>
+            <span class="timeline-tag">Step 01</span>
+            <h3>Register on CARINGS Portal</h3>
+            <p>Visit <strong>cara.nic.in</strong> and create an account on the CARINGS (Child Adoption Resource
+              Information and Guidance System) portal. Fill in your personal, family, and financial details accurately.
+              This is a free, government-run platform.</p>
+          </div>
+          <div class="timeline-num">01</div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-spacer"></div>
+          <div class="timeline-num">02</div>
+          <div class="timeline-content">
+            <span class="step-icon-lg">📄</span>
+            <span class="timeline-tag">Step 02</span>
+            <h3>Document Submission</h3>
+            <p>Upload all required documents through the portal. These include identity proof, marriage certificate,
+              income proof, medical fitness certificate, and a home photo. Our team at ASHRAY will help you verify and
+              compile all documents correctly.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <span class="step-icon-lg">🏠</span>
+            <span class="timeline-tag">Step 03</span>
+            <h3>Home Study</h3>
+            <p>A licensed social worker visits your home to assess living conditions, emotional readiness, and family
+              dynamics. This is a supportive, non-judgmental process designed to ensure the best match for both the
+              child and your family. The report is submitted within 3 months.</p>
+          </div>
+          <div class="timeline-num">03</div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-spacer"></div>
+          <div class="timeline-num">04</div>
+          <div class="timeline-content">
+            <span class="step-icon-lg">👶</span>
+            <span class="timeline-tag">Step 04</span>
+            <h3>Child Referral & Matching</h3>
+            <p>Once your Home Study is approved, you'll receive a Child Study Report (CSR) and Medical Examination
+              Report (MER) for a matched child. You have 48 hours to accept or decline the referral. Only one referral
+              is offered at a time.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <span class="step-icon-lg">🤝</span>
+            <span class="timeline-tag">Step 05</span>
+            <h3>Pre-Adoption Foster Care</h3>
+            <p>After accepting the referral, the child is placed with you under Pre-Adoption Foster Care (PAFC). This
+              bonding period typically lasts while the court case is being processed. You become the child's primary
+              caregivers during this phase.</p>
+          </div>
+          <div class="timeline-num">05</div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-spacer"></div>
+          <div class="timeline-num">06</div>
+          <div class="timeline-content">
+            <span class="step-icon-lg">⚖️</span>
+            <span class="timeline-tag">Step 06</span>
+            <h3>Court Proceedings</h3>
+            <p>ASHRAY's legal team files a petition in the designated court. The judge reviews documents, may interview
+              you, and passes an Adoption Order making you the legal parents. This typically takes 2–6 months depending
+              on the court's schedule.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <span class="step-icon-lg">🎉</span>
+            <span class="timeline-tag">Step 07</span>
+            <h3>Adoption Order & Birth Certificate</h3>
+            <p>Once the court order is passed, a new birth certificate is issued with the adoptive parents' names. The
+              child is now legally yours! ASHRAY helps you update all legal records and provides post-adoption
+              counseling to ease the transition.</p>
+          </div>
+          <div class="timeline-num">07</div>
+          <div class="timeline-spacer"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTS -->
+  <section class="section" style="background:var(--bg); padding-top:0;">
+    <div class="container">
+      <p class="section-label center">Be Prepared</p>
+      <h2 class="center">Required <span class="accent">Documents</span></h2>
+      <div class="docs-section" style="margin-top:32px;">
+        <div class="docs-grid">
+          <div class="doc-group">
+            <h4>🪪 Identity & Address</h4>
+            <ul>
+              <li>Aadhaar Card (both spouses)</li>
+              <li>PAN Card</li>
+              <li>Passport (if available)</li>
+              <li>Voter ID or Driving Licence</li>
+              <li>Proof of Current Address (utility bill)</li>
+            </ul>
+          </div>
+          <div class="doc-group">
+            <h4>💍 Family & Marriage</h4>
+            <ul>
+              <li>Marriage Certificate (registered)</li>
+              <li>Marriage Photographs</li>
+              <li>Birth Certificate of any existing children</li>
+              <li>Death Certificate (if widowed)</li>
+            </ul>
+          </div>
+          <div class="doc-group">
+            <h4>💰 Financial & Income</h4>
+            <ul>
+              <li>Last 3 years' Income Tax Returns</li>
+              <li>Bank statements (last 12 months)</li>
+              <li>Salary slips or business proof</li>
+              <li>Property documents (if applicable)</li>
+            </ul>
+          </div>
+          <div class="doc-group">
+            <h4>🏥 Medical & Home</h4>
+            <ul>
+              <li>Medical fitness certificate (both spouses)</li>
+              <li>HIV test report</li>
+              <li>Home photographs (interior & exterior)</li>
+              <li>Reference letters (2 character references)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:780px;">
+      <p class="section-label center">Got Questions?</p>
+      <h2 class="center">Frequently <span class="accent">Asked Questions</span></h2>
+      <div style="margin-top:36px;">
+        <div class="faq-item">
+          <button class="faq-q">Who is eligible to adopt a child in India? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Any Indian citizen (single or couple) between 25–55 years of age may adopt. For couples,
+            the combined age must be considered. The minimum age difference between the prospective parent and child
+            should be 25 years. Single men cannot adopt a girl child.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does the entire adoption process take? <span class="faq-icon">+</span></button>
+          <div class="faq-a">On average, the process takes between 1.5 to 3 years from registration to court order.
+            Timelines can vary based on the age group preferred, number of applicants in the queue, and court schedules.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is there any fee involved in adoption? <span class="faq-icon">+</span></button>
+          <div class="faq-a">CARA registration is free. SAAs (Specialized Adoption Agencies) like ASHRAY may charge a
+            nominal fee to cover administrative costs, child care, and legal assistance. There are no payments made
+            directly for children — this is strictly prohibited by law.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can we choose the gender and age of the child? <span class="faq-icon">+</span></button>
+          <div class="faq-a">You can indicate preferences for gender and age range during registration. However,
+            waitlists for infant girls are significantly longer. Children above age 5 and children with special needs
+            often have shorter wait times.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What support does ASHRAY provide after adoption? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-a">ASHRAY offers post-adoption counseling, support groups for adoptive families, guidance on
+            talking to children about adoption, and legal assistance for record updates. We remain a resource for your
+            family even years after the adoption is complete.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to Begin Your Journey?</h2>
+      <p>Contact our adoption counselors who will guide you through every single step with care and compassion.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn-primary">Talk to a Counselor</a>
+        <a href="children.html" class="btn-outline-white">Meet the Children</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">🏠</span>
+          <div><span class="logo-main" style="color:#fff;">ASHRAY</span><span class="logo-sub"
+              style="color:#f4c17a;">Child Adoption Platform</span></div>
+        </div>
+        <p>A government-registered NGO working for child welfare and legal adoptions since 2006.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="children.html">Children</a></li>
+          <li><a href="adoption.html">Adoption Process</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">CARA Guidelines</a></li>
+          <li><a href="#">Required Documents</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 42, Shanti Nagar, Pimpri-Chinchwad, Pune – 411018</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ info@ashrayngo.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ASHRAY NGO. All Rights Reserved. | Designed for Child Welfare</p>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        btn.classList.toggle('open');
+        answer.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+
+</html>
